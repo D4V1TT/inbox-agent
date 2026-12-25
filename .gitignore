@@ -1,0 +1,7 @@
+.venv/
+.idea/
+__pycache__/
+.env
+data/processed.json
+credentials.json
+token.json
