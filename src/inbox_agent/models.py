@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from pydantic import BaseModel
 
@@ -11,3 +11,13 @@ class Email(BaseModel):
     received_at: datetime
     body: str
     unread: bool
+
+
+class Event(BaseModel):
+    title: str
+    start: datetime
+    duration_minutes: int
+
+    @property
+    def end(self) -> datetime:
+        return self.start + timedelta(minutes=self.duration_minutes)
