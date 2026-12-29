@@ -10,7 +10,7 @@ class Email(BaseModel):
     subject: str
     received_at: datetime
     body: str
-    unread: bool
+    unread: bool = True
 
 
 class Event(BaseModel):

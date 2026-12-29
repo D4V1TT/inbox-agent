@@ -77,7 +77,7 @@ class Toolbox:
                 "function": {
                     "name": name,
                     "description": description,
-                    "parameters": args_model.model_json_schems(),
+                    "parameters": args_model.model_json_schema(),
                 },
             }
             for name, (_, args_model, description) in self._tools.items()
@@ -94,6 +94,7 @@ class Toolbox:
             problems = [
                 f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in exc.errors()
             ]
+            return _error("; ".join(problems))
         except LookupError as exc:
             return _error(exc.args[0])
         return json.dumps(result, ensure_ascii=False)

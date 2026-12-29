@@ -6,7 +6,7 @@ def main() -> None:
     inbox = SampleInbox(SAMPLE_EMAILS)
     log = ProcessedLog(PROCESSED_LOG)
 
-    new = [e for e in inbox.list_emails() if log.is_new(e)]
+    new = [e for e in inbox.list_emails() if log.is_new(e.id)]
     print(f"{len(new)} new emails\n")
     for e in new:
         status = "unread" if e.unread else "read"
