@@ -34,7 +34,7 @@ class ProcessedLog:
     def is_new(self, email_id: str) -> bool:
         return email_id not in self._ids
 
-    def mark_new(self, email_id: str) -> None:
+    def mark(self, email_id: str) -> None:
         self._ids.add(email_id)
         self._path.write_text(json.dumps(sorted(self._ids)), encoding="utf-8")
 
