@@ -1,17 +1,26 @@
 [project]
 name = "inbox-agent"
 version = "0.1.0"
-description = "Add your description here"
+description = "AI email agent that triages new messages, finds deadlines and drafts replies for approval."
 readme = "README.md"
 authors = [
     { name = "Davit Tavadze", email = "davitit9@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "langchain-core>=1.9.8",
+    "langchain-ollama>=1.2.0",
+    "pydantic>=2.14.4",
+]
 
 [project.scripts]
-inbox-agent = "inbox_agent:main"
+inbox-agent = "inbox_agent.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.12.2,<0.13.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

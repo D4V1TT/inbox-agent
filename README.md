@@ -1,0 +1,3 @@
+AI email agent that triages new messages, finds deadlines and drafts replies for approval.
+
+Work in progress...
