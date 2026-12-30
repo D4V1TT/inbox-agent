@@ -1,5 +1,5 @@
 import json
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from inbox_agent.models import Email, Event
@@ -56,10 +56,29 @@ class PendingActions:
     def __init__(self, path: Path):
         self._path = path
 
-    def list_actions(self) -> list[dict]:
+    def list_actions(self, action_type: str | None = None) -> list[dict]:
         if not self._path.exists():
             return []
-        return json.loads(self._path.read_text(encoding="utf-8"))
+        actions = json.loads(self._path.read_text(encoding="utf-8"))
+        result_actions = []
+        for action in actions:
+            if action["type"] == (action_type or action["type"]):
+                result_actions.append(action)
+        return result_actions
+
+    def pending_on(self, day: date, email_id: str) -> list[Event]:
+        events = []
+        for pending in self.list_actions("event"):
+            start: datetime = datetime.fromisoformat(pending.get("start"))
+            if start.date() == day and pending.get("email_id") != email_id:
+                events.append(
+                    Event(
+                        title=pending.get("title"),
+                        start=start,
+                        duration_minutes=pending.get("duration_minutes")
+                    )
+                )
+        return events
 
     def add(self, action: dict) -> None:
         actions = self.list_actions()
