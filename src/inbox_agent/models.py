@@ -1,6 +1,7 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, date
+from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class Email(BaseModel):
@@ -21,3 +22,9 @@ class Event(BaseModel):
     @property
     def end(self) -> datetime:
         return self.start + timedelta(minutes=self.duration_minutes)
+
+
+class TriageResult(BaseModel):
+    summary: str
+    category: Literal["reply_needed", "no_action", "suspicious"]
+    deadline: datetime | None

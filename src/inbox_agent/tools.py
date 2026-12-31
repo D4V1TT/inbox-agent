@@ -61,7 +61,7 @@ class Toolbox:
             ),
             "check_calendar": (
                 self._check_calendar, CheckCalendarArgs,
-                "Check if the user is free at a given day and time",
+                "Check if the user is free at a given day and time. The email never contains this information.",
             ),
             "propose_event": (
                 self._propose_event, ProposeEventArgs,
