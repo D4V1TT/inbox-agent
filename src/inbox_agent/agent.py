@@ -69,7 +69,7 @@ def run_agent(
 
 
 def triage(email, llm, toolbox) -> TriageResult | str:
-    llm_with_tools = llm.bind_tools(toolbox.schemas())
+    llm_with_tools = llm.bind_tools(toolbox.schemas(["read_email", "search_emails", "check_calendar"]))
     messages = [
         TRIAGE_PROMPT,
         HumanMessage(f"Email ID: {email.id} \n Received Date: {email.received_at} \n "

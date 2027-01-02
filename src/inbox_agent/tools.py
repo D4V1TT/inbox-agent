@@ -49,6 +49,7 @@ class Toolbox:
         self._calendar = calendar
         self._pending = pending
         self._today = today or date.today()
+        self.calls: list[str] = []
         # name -> (function, arguments, description for the model)
         self._tools = {
             "read_email": (
@@ -73,7 +74,7 @@ class Toolbox:
             ),
         }
 
-    def schemas(self) -> list[dict]:
+    def schemas(self, names: list[str] | None = None) -> list[dict]:
         """Tool description in the format chat models expect."""
         return [
             {
@@ -84,11 +85,12 @@ class Toolbox:
                     "parameters": args_model.model_json_schema(),
                 },
             }
-            for name, (_, args_model, description) in self._tools.items()
+            for name, (_, args_model, description) in self._tools.items() if names and name in names
         ]
 
     def run(self, name: str, arguments: dict) -> str:
         """Run one tool. Errors go back as text so the model can correct itself."""
+        self.calls.append(name)
         if name not in self._tools:
             return _error(f"Unknown tool '{name}'. Use: {', '.join(self._tools)}")
         function, args_model, _ = self._tools[name]
